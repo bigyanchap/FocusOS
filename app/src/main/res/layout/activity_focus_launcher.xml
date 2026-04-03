@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:padding="32dp">
+
+    <!-- Central Search Box -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/search_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:gravity="center"
+            android:hint="What do you want to do?"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#88FFFFFF"
+            android:textSize="24sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="#44FFFFFF" />
+    </LinearLayout>
+
+    <!-- Bottom Icons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="32dp">
+
+        <ImageView
+            android:id="@+id/icon_phone"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="64dp"
+            android:contentDescription="Phone"
+            android:src="@android:drawable/ic_menu_call"
+            android:tint="#FFFFFF" />
+
+        <ImageView
+            android:id="@+id/icon_sms"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="SMS"
+            android:src="@android:drawable/sym_action_chat"
+            android:tint="#FFFFFF" />
+    </LinearLayout>
+
+</RelativeLayout>
