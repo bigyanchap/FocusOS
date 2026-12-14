@@ -1,12 +1,13 @@
 # Focus OS
 
-Focus OS is a phone operating system with three prime goals:
+Focus OS is a phone operating system with four prime goals:
 
 1. **Significantly reduce doomscrolling.**
 2. **Developer freedom: a developer can install whatever they want with ease.**
 3. **Laser-like focus: you will do exactly what you came for.**
+4. **Free app sharing: a developer can freely share a useful everyday app with everyone, with ease.**
 
-Everything else serves these three. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
+Everything else serves these four. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
 
 The home screen holds only that question and a floating dock with four apps: Phone, Messaging, Camera, Alarm. There is no app grid, no feed, no recommendations, and no trending section. Everything else is reached by intention. You say what you came to do, and Focus OS takes you straight there: a YouTube search, not the YouTube feed; directions in Maps, not the Maps home screen; your Gmail inbox, nothing else.
 
