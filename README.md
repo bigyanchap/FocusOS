@@ -1,8 +1,11 @@
 # Focus OS
 
-Focus OS is a phone operating system built for one purpose: focus.
+Focus OS is a phone operating system with two prime goals:
 
-It has three aims: stop the doomscroll, break the limitations of the giants, and increase focus. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
+1. **Significantly reduce doomscrolling.**
+2. **Developer freedom: a developer can install whatever they want.**
+
+Everything else serves these two. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
 
 The home screen holds only that question and a floating dock with four apps: Phone, Messaging, Camera, Alarm. There is no app grid, no feed, no recommendations, and no trending section. Everything else is reached by intention. You say what you came to do, and Focus OS takes you straight there: a YouTube search, not the YouTube feed; directions in Maps, not the Maps home screen; your Gmail inbox, nothing else.
 
@@ -13,8 +16,6 @@ Focus OS is also built for freedom. It runs APK files. It lets users make their 
 This repository is Focus OS built block by block, starting with its first layer: the home and intent layer, written in Kotlin for the Fairphone Gen 6.
 
 Today that layer runs on Android, in the technical form Android allows for a home screen. That is the starting block, not the destination. The destination is the full system: intent routing with a tiny on-device AI, the Focus App Store, the mini-app maker, and in a later phase a custom ROM with Focus OS as the system itself.
-
-Calling it only a launcher would be wrong. A launcher rearranges icons. Focus OS removes the pull, routes by intention, and opens app making to everyone.
 
 ## The standing rule
 
