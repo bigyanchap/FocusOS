@@ -1,79 +1,131 @@
-# FocusOS: A Minimalist, LLM-Driven Android Launcher
+# Focus OS
 
-FocusOS is an experimental Android launcher designed for ultimate minimalism and efficiency. It replaces the traditional app grid with a single, intelligent search box powered by a local Large Language Model (LLM) and provides quick access to essential communication functions.
+Focus OS is a calm Android launcher. It is the first real build of the Focus Phone idea, made for the Fairphone Gen 6.
 
-## Features
+The home screen has one question, "What to open today?", and a floating dock with four apps: Phone, Messaging, Camera, Alarm. There is no app grid, no feed, no recommendations, and no trending section.
 
-*   **Minimalist UI**: A clean home screen with only a central "What do you want to do?" search box.
-*   **Intent-Driven Interaction**: Uses a local LLM to understand natural language commands and launch apps, make calls, send SMS, or perform web searches.
-*   **Quick Access**: Dedicated icons for Phone and SMS at the bottom of the screen.
-*   **Privacy-Focused**: All LLM inference happens on-device, ensuring user data remains private.
+## The standing rule
 
-## Architecture Overview
+Focus OS bans no app. It bans the feed on the home screen.
 
-FocusOS is built upon a modified AOSP Launcher3 concept, featuring:
+Google Maps, Gmail, and YouTube must stay reachable and downloadable, or the OS is doomed. So the Focus App Store is a calm front door, not a walled garden. It has one search box and no trending, no recommendations, and no ads.
 
-*   **FocusLauncherActivity**: The main Android Activity that serves as the home screen.
-*   **IntentEngine**: Manages the lifecycle and inference of the on-device LLM (MediaPipe LLM Inference API).
-*   **ActionExecutor**: Interprets the LLM's JSON output and executes corresponding Android Intents.
-
-## Setup and Installation Guide
-
-This guide assumes you have Android Studio and ADB (Android Debug Bridge) installed and configured.
-
-### 1. Clone the Repository (Simulated)
-
-In a real scenario, you would clone the FocusOS repository. For this demonstration, assume all files are in `/home/ubuntu/FocusOS`.
-
-### 2. Prepare the LLM Model
-
-FocusOS uses a lightweight Gemma model for on-device inference. You need to download a compatible model and push it to your Android device.
-
-1.  **Download the Model**: Obtain a quantized Gemma-2B-IT or Gemma-3-1B model (e.g., `gemma-2b-it-gpu-int4.bin`) from sources like Hugging Face or the Google AI Edge Portal. Save it to your local machine.
-
-2.  **Push Model to Device**: Connect your Android device via USB and ensure ADB debugging is enabled. Then, push the model to the device:
-    ```bash
-    adb shell mkdir -p /data/local/tmp/llm/
-    adb push /path/to/your/gemma-2b-it-gpu-int4.bin /data/local/tmp/llm/model.bin
-    ```
-    **Note**: The `IntentEngine.java` expects the model at `/data/local/tmp/llm/model.bin`. If you use a different filename, update `IntentEngine.java` accordingly.
-
-### 3. Build the FocusOS Application
-
-Navigate to the `FocusOS` project root directory and build the application using Gradle.
-
-```bash
-cd /home/ubuntu/FocusOS
-./gradlew assembleDebug
+```
+Focus App Store (ours, the front door)
+  -> Google Play, for Google apps and paid apps
+  -> F-Droid, for open-source apps
+  -> Our catalogue, for developer mini-apps (demo for now)
+  -> APK files you choose, for full Android apps
+  -> Mini-apps you make yourself, with zero complicated process
 ```
 
-This will generate an APK file in `app/build/outputs/apk/debug/app-debug.apk`.
+Phase 1 is a launcher, so the Play Store and Play Services stay underneath on the phone. Focus OS itself uses no Play Services, no Firebase, and no proprietary Google library in its own code. We do not host or copy Google apps ourselves. Tapping Google Maps, Gmail, or YouTube in the store opens the real Play Store listing, or the app itself if it is already installed.
 
-### 4. Install and Set as Default Launcher
+## Two app paths
 
-1.  **Install the APK**: Install the generated APK on your Android device:
-    ```bash
-    adb install app/build/outputs/apk/debug/app-debug.apk
-    ```
+### 1. APK path, for full Android apps
 
-2.  **Set as Default Launcher**: After installation, press the home button on your device. You will be prompted to choose a default launcher. Select "FocusOS" from the list.
+Our OS should run APK files. In the Focus App Store, tap "Install an APK file", choose an .apk file, and Android's own package installer handles the rest. Android will ask once to allow installs from Focus OS. That prompt is a safety feature: it shows what you are installing and where it came from. Only install APK files from sources you trust.
 
-## Usage
+You can also type "install apk" in the intent bar.
 
-*   **Search Box**: Type your command (e.g., "Open Chrome", "Call Mom", "Send SMS to Jane I'll be late", "What's the weather?") into the central search box and press Enter.
-*   **Phone Icon**: Tap the phone icon to open the default dialer.
-*   **SMS Icon**: Tap the SMS icon to open the default messaging app.
+### 2. Mini-app path, for apps you make yourself
 
-## Development Notes
+Users should make their own apps and run them without a complicated process. In the store, tap "Create my app". Give it a name, pick a starter template (Counter, Checklist, or Plain page), optionally edit simple HTML, and tap "Save and run".
 
-*   **Permissions**: FocusOS requires `CALL_PHONE`, `SEND_SMS`, `READ_CONTACTS`, and `QUERY_ALL_PACKAGES` permissions. Ensure these are granted on your device.
-*   **Contact Resolution**: For "Call" and "SMS" intents with contact names, FocusOS attempts to resolve the name to a number using the Contacts Provider. This requires the `READ_CONTACTS` permission.
-*   **App Package Names**: For `LAUNCH_APP` intents, the LLM will try to infer the package name. If it fails, a web search will be performed. You might need to refine the LLM's prompt or implement a more robust app name-to-package mapping.
+That is the whole process. No account, no signing, no store review, no developer fee.
 
-## Contributing
+- Your app is saved on the phone and appears in "My apps" in the store and in the plain text apps list.
+- It runs full screen in a sandboxed WebView: JavaScript on, file access off, network loads blocked. It cannot read your files.
+- Tap "Share" inside your app to export it as one .focusapp file through the Android share sheet. Anyone with Focus OS can import it from the store with "Import a mini-app".
+- You can also type "create my app" in the intent bar.
 
-(In a real project, this section would contain guidelines for contributions.)
+For contrast, in plain words:
 
-## License
+- iOS: no sideloading for normal users, app review, and a yearly developer fee before your app can reach anyone.
+- Android with Google Play: signing keys, store review, and a developer account fee.
+- Focus OS mini-apps: name, template, run. Share the file. Done.
 
-(In a real project, this section would specify the license.)
+## What you can type
+
+- "I want to watch a video about bc548 transistors" opens YouTube search for that topic, never the YouTube home feed.
+- "youtube embedded systems" or "watch embedded systems" does the same.
+- "alarm 5:45 am" or "set an alarm for 5:45 am" sets an alarm.
+- "call Sarju" opens the dialer. It never auto-calls.
+- "apps" opens a plain text-only searchable list of installed apps and your mini-apps.
+- "store" opens the Focus App Store.
+- "install maps", "download gmail", "get youtube" open the Play Store listing for that app.
+- "open maps", "open gmail", "open youtube", or just "gmail" launch the app, with the Play Store listing as fallback if it is not installed.
+- "directions to Pokhara" or "navigate to Pokhara" opens directions.
+- "install apk" opens the APK file picker.
+- "create my app" opens the mini-app maker.
+- "build note" shows the Build 7 note inside the app.
+
+Anything unknown gets a calm not-found card with a store action. No suggestions, no related items.
+
+## Stack
+
+- Kotlin, the language Google prefers for Android but does not own. JetBrains leads Kotlin, the Kotlin Foundation protects it, and the compiler and standard library are open source under Apache 2.0.
+- Jetpack Compose for the home screen, dock, sheets, and the custom glossy dock icons drawn in Compose Canvas.
+- Gradle Kotlin DSL, Android Gradle Plugin 8.7.3, Kotlin 2.0.21, Compose BOM 2024.12.01.
+- compileSdk and targetSdk 35, minSdk 26.
+- Target phone: Fairphone Gen 6, 6.31 inch, 1116x2484, 20:9.
+
+The intent parser is a pure Kotlin module with JUnit tests. The rule layer is a replaceable block: a tiny on-device model can take its place later without changing the home screen.
+
+## Open in Android Studio
+
+1. Open Android Studio.
+2. Choose "Open" and select this folder, `focus-os-android`.
+3. Let Gradle sync finish. It downloads the Android Gradle Plugin, Kotlin, and Compose libraries on first sync, so the computer needs internet for that step.
+4. Connect the Fairphone Gen 6 with a USB cable, or start an emulator.
+5. Press Run.
+
+## Install on Fairphone Gen 6
+
+1. On the phone, open Settings, then About phone.
+2. Tap "Build number" seven times. This turns on Developer options.
+3. Open Settings, then System, then Developer options.
+4. Turn on "USB debugging".
+5. Connect the phone to the computer with a USB cable.
+6. On the phone, accept the "Allow USB debugging" prompt.
+7. Build and install from Android Studio with Run, or from a terminal in this folder:
+
+```
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+8. On the phone, open Settings, then Apps, then Default apps, then Home app.
+9. Choose Focus OS.
+10. Press the Home button. You should see the intent bar and the floating dock.
+
+To test without making it the home screen, just open Focus OS from the normal app list. It also has a launcher entry for testing.
+
+## Return to the old launcher
+
+1. Open Settings, then Apps, then Default apps, then Home app.
+2. Choose your previous launcher, for example Quickstep or the Fairphone launcher.
+3. Press Home and confirm the old home screen is back.
+4. Uninstall Focus OS from Settings, then Apps, then Focus OS, then Uninstall. Or from a terminal:
+
+```
+adb uninstall com.focusos.launcher
+```
+
+## Tests
+
+```
+./gradlew :app:testDebugUnitTest
+```
+
+The parser tests cover watch and youtube requests, alarm am and pm, call, apps, store, build note, install and open for Maps, Gmail, and YouTube, directions, install apk, create my app, unknown, and empty input.
+
+## Honest limits
+
+- This is a launcher app, not a flashed ROM yet. Android, the Play Store, and Play Services are still underneath in Phase 1.
+- The tiny on-device AI model is not integrated yet. A rule-based parser routes intent today, and it is built as a replaceable block.
+- The developer mini-apps catalogue in the store is a demo for now. User-made mini-apps are real and saved on the phone.
+- Mini-apps are simple HTML pages in a sandbox. They are not full Android apps and cannot use phone hardware beyond what a web page can do.
+- APK installs use Android's installer prompt. Focus OS does not check APK files for safety. Install only from sources you trust.
+- Some apps may refuse to run on a future custom ROM because of Play Integrity checks. That does not affect this launcher phase.

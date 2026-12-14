@@ -1,0 +1,17 @@
+# Machine-specific paths. Never push these.
+local.properties
+
+# Gradle and build output
+.gradle/
+build/
+app/build/
+captures/
+
+# Android Studio
+.idea/
+*.iml
+
+# Signing keys. Never push these.
+*.jks
+*.keystore
+keystore.properties
