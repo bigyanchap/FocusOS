@@ -1,8 +1,20 @@
 # Focus OS
 
-Focus OS is a calm Android launcher. It is the first real build of the Focus Phone idea, made for the Fairphone Gen 6.
+Focus OS is a phone operating system built for one purpose: focus.
 
-The home screen has one question, "What to open today?", and a floating dock with four apps: Phone, Messaging, Camera, Alarm. There is no app grid, no feed, no recommendations, and no trending section.
+It has three aims: stop the doomscroll, break the limitations of the giants, and increase focus. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
+
+The home screen holds only that question and a floating dock with four apps: Phone, Messaging, Camera, Alarm. There is no app grid, no feed, no recommendations, and no trending section. Everything else is reached by intention. You say what you came to do, and Focus OS takes you straight there: a YouTube search, not the YouTube feed; directions in Maps, not the Maps home screen; your Gmail inbox, nothing else.
+
+Focus OS is also built for freedom. It runs APK files. It lets users make their own apps and run them without a complicated process: no account, no signing, no store review, no developer fee. Name, template, run.
+
+## What this build is
+
+This repository is Focus OS built block by block, starting with its first layer: the home and intent layer, written in Kotlin for the Fairphone Gen 6.
+
+Today that layer runs on Android, in the technical form Android allows for a home screen. That is the starting block, not the destination. The destination is the full system: intent routing with a tiny on-device AI, the Focus App Store, the mini-app maker, and in a later phase a custom ROM with Focus OS as the system itself.
+
+Calling it only a launcher would be wrong. A launcher rearranges icons. Focus OS removes the pull, routes by intention, and opens app making to everyone.
 
 ## The standing rule
 
@@ -19,7 +31,7 @@ Focus App Store (ours, the front door)
   -> Mini-apps you make yourself, with zero complicated process
 ```
 
-Phase 1 is a launcher, so the Play Store and Play Services stay underneath on the phone. Focus OS itself uses no Play Services, no Firebase, and no proprietary Google library in its own code. We do not host or copy Google apps ourselves. Tapping Google Maps, Gmail, or YouTube in the store opens the real Play Store listing, or the app itself if it is already installed.
+In this first phase the home and intent layer runs on Android, so the Play Store and Play Services stay underneath on the phone. Focus OS itself uses no Play Services, no Firebase, and no proprietary Google library in its own code. We do not host or copy Google apps ourselves. Tapping Google Maps, Gmail, or YouTube in the store opens the real Play Store listing, or the app itself if it is already installed.
 
 ## Two app paths
 
@@ -123,9 +135,9 @@ The parser tests cover watch and youtube requests, alarm am and pm, call, apps, 
 
 ## Honest limits
 
-- This is a launcher app, not a flashed ROM yet. Android, the Play Store, and Play Services are still underneath in Phase 1.
+- This build is the home and intent layer of Focus OS running on Android, not a flashed ROM yet. Android, the Play Store, and Play Services are still underneath in this phase. The full system and custom ROM are later blocks.
 - The tiny on-device AI model is not integrated yet. A rule-based parser routes intent today, and it is built as a replaceable block.
 - The developer mini-apps catalogue in the store is a demo for now. User-made mini-apps are real and saved on the phone.
 - Mini-apps are simple HTML pages in a sandbox. They are not full Android apps and cannot use phone hardware beyond what a web page can do.
 - APK installs use Android's installer prompt. Focus OS does not check APK files for safety. Install only from sources you trust.
-- Some apps may refuse to run on a future custom ROM because of Play Integrity checks. That does not affect this launcher phase.
+- Some apps may refuse to run on a future custom ROM because of Play Integrity checks. That does not affect this phase.
