@@ -3,7 +3,7 @@
 Focus OS is a phone operating system with three prime goals:
 
 1. **Significantly reduce doomscrolling.**
-2. **Developer freedom: a developer can install whatever they want.**
+2. **Developer freedom: a developer can install whatever they want with ease.**
 3. **Laser-like focus: you will do exactly what you came for.**
 
 Everything else serves these three. The phone does not ask, "What can we make you look at?" It asks one question: "What to open today?"
